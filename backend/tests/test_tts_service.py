@@ -1,4 +1,5 @@
 import pytest
+from unittest.mock import patch, MagicMock
 from app.tts import TTSService
 
 
@@ -17,13 +18,15 @@ def test_tts_service_is_loaded_default():
 
 
 def test_tts_service_load_model_marks_loaded():
-    """Test that load_model sets the internal TTS instance."""
+    """Test that load_model sets the internal TTS instance and marks as loaded."""
     svc = TTSService()
-    # We can't actually load a Coqui TTS model here, but we can verify
-    # the method exists and attempts to load
-    # Just verify the method is callable
-    assert hasattr(svc, "load_model")
-    assert callable(svc.load_model)
+    with patch("app.tts.CoquiTTS") as mock_tts_class:
+        mock_instance = MagicMock()
+        mock_tts_class.return_value = mock_instance
+        svc.load_model("tts_models/en/ljspeech/tacotron2-DDC")
+        assert svc.is_loaded() is True
+        assert svc._tts is mock_instance
+        assert svc._model_name == "tts_models/en/ljspeech/tacotron2-DDC"
 
 
 def test_tts_service_synthesize_without_model():
