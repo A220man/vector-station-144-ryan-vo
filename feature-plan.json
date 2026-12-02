@@ -10,10 +10,10 @@
         "Run checks, fix failures, and implement the next planned feature"
       ],
       "implementation": [
-        "backend/tests/test_tts_service.py - TTS service direct tests"
+        "backend/tests/test_tts_service.py - TTS service direct tests with improved load_model test"
       ],
       "tests": [
-        "backend/tests/test_tts_service.py - 4 new tests covering TTSService initialization, is_loaded() default state, load_model method, and synthesize() without model"
+        "backend/tests/test_tts_service.py - 4 tests covering TTSService initialization, is_loaded() default state, load_model method with mock verification, and synthesize() without model"
       ]
     }
   ]

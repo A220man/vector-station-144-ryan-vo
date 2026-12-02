@@ -15,7 +15,7 @@ Status: done
 Acceptance:
 - Run checks, fix failures, and implement the next planned feature
 
-Implementation: `backend/tests/test_tts_service.py - TTS service direct tests`
+Implementation: `backend/tests/test_tts_service.py - TTS service direct tests with improved load_model test`
 
-Tests: `backend/tests/test_tts_service.py - 4 new tests covering TTSService initialization, is_loaded() default state, load_model method, and synthesize() without model`
+Tests: `backend/tests/test_tts_service.py - 4 tests covering TTSService initialization, is_loaded() default state, load_model method with mock verification, and synthesize() without model`
 
