@@ -1,9 +1,24 @@
+from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 from pydantic import BaseModel
 
 from app.tts import tts_service
+
+# Repo-root VERSION file, resolved relative to this module so it works
+# regardless of the process working directory.
+_VERSION_FILE = Path(__file__).resolve().parents[2] / "VERSION"
+
+
+def _read_version() -> str:
+    try:
+        return _VERSION_FILE.read_text(encoding="utf-8").strip() or "0.0.0"
+    except OSError:
+        return "0.0.0"
+
+
+APP_VERSION = _read_version()
 
 app = FastAPI(title="VoiceStudio API")
 
@@ -26,7 +41,7 @@ async def health():
 
 @app.get("/api/v1/info")
 async def info():
-    return {"name": "VoiceStudio", "version": "1.0.0"}
+    return {"name": "VoiceStudio", "version": APP_VERSION}
 
 @app.post("/api/v1/tts")
 async def tts(request: TTSRequest):
