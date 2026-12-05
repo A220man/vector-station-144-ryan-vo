@@ -3,6 +3,9 @@ from fastapi.testclient import TestClient
 from unittest.mock import patch, MagicMock
 
 from app.main import app
+from pathlib import Path
+
+VERSION = (Path(__file__).resolve().parents[2] / "VERSION").read_text().strip()
 
 client = TestClient(app)
 
@@ -16,7 +19,7 @@ def test_health():
 def test_info():
     response = client.get("/api/v1/info")
     assert response.status_code == 200
-    assert response.json() == {"name": "VoiceStudio", "version": "1.0.0"}
+    assert response.json() == {"name": "VoiceStudio", "version": VERSION}
 
 
 @patch("app.main.tts_service")

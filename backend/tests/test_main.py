@@ -4,6 +4,9 @@ import sys
 import os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 from app.main import app
+from pathlib import Path
+
+VERSION = (Path(__file__).resolve().parents[2] / "VERSION").read_text().strip()
 
 
 @pytest.mark.asyncio
@@ -23,7 +26,7 @@ async def test_info_endpoint():
         assert response.status_code == 200
         data = response.json()
         assert data["name"] == "VoiceStudio"
-        assert "version" in data
+        assert data["version"] == VERSION
 
 
 @pytest.mark.asyncio
